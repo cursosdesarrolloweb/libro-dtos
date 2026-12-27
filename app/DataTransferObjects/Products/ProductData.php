@@ -3,6 +3,7 @@
 namespace App\DataTransferObjects\Products;
 
 use App\Enums\ProductStatus;
+use App\Support\Money;
 use Carbon\CarbonImmutable;
 
 final readonly class ProductData
@@ -15,4 +16,9 @@ final readonly class ProductData
         public ?CarbonImmutable $availableFrom = null,
         public bool $isAvailable = false,
     ) {}
+
+    public function formattedPrice(): string
+    {
+        return Money::format($this->price);
+    }
 }

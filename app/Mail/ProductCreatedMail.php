@@ -24,6 +24,7 @@ class ProductCreatedMail extends Mailable
     {
         return new Content(
             htmlString: "Producto: {$this->data->name}. "
+                ."Precio: {$this->data->formattedPrice()}. "
                 ."Estado: {$this->data->status->label()}.",
         );
     }
