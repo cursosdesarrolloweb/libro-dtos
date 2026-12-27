@@ -3,10 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Actions\Products\CreateProductAction;
-use App\DataTransferObjects\Products\ProductData;
 use App\Services\Tejo\TejoCatalog;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class ImportProducts extends Command
 {
@@ -20,11 +18,7 @@ class ImportProducts extends Command
         $products = $catalog->products();
 
         foreach ($products as $product) {
-            $createProduct(new ProductData(
-                name: Str::ucfirst(Str::lower($product['title'])),
-                price: (int) round($product['retail_price'] * 100),
-                description: $product['details'],
-            ));
+            $createProduct($product);
         }
 
         $this->info('Productos importados: '.count($products));

@@ -2,13 +2,18 @@
 
 namespace App\Services\Tejo;
 
+use App\DataTransferObjects\Products\ProductData;
+use App\Enums\ProductStatus;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class TejoCatalog
 {
-    /** @return list<array<string, mixed>> */
+    /** @return list<ProductData> */
     public function products(): array
     {
         $response = Http::get(config('services.tejo.url'))->throw();
@@ -25,7 +30,31 @@ class TejoCatalog
             );
         }
 
-        return $validator->validated()['products'];
+        return array_map(
+            $this->toDto(...), $validator->validated()['products'],
+        );
+    }
+
+    private function toDto(array $product): ProductData
+    {
+        $status = TejoStatus::tryFrom($product['state']);
+
+        if ($status === null) {
+            Log::warning(
+                "Estado de Tejo sin convertir: {$product['state']}"
+            );
+        }
+
+        return new ProductData(
+            name: Str::ucfirst(Str::lower($product['title'])),
+            price: (int) round($product['retail_price'] * 100),
+            description: $product['details'] ?? null,
+            status: $status?->toProductStatus()
+                ?? ProductStatus::Draft,
+            availableFrom: CarbonImmutable::make(
+                $product['release_date'] ?? null,
+            )?->setTimezone(config('app.timezone')),
+        );
     }
 
     private function rules(): array
