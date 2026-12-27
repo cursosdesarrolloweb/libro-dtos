@@ -10,9 +10,9 @@ final readonly class ProductData
     public function __construct(
         public string $name,
         public int $price,
-        public ?string $description,
-        public ProductStatus $status,
-        public ?CarbonImmutable $availableFrom,
-        public bool $isAvailable,
+        public ?string $description = null,
+        public ProductStatus $status = ProductStatus::Draft,
+        public ?CarbonImmutable $availableFrom = null,
+        public bool $isAvailable = false,
     ) {}
 }
