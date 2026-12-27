@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Enums\ProductStatus;
+use App\DataTransferObjects\Products\ProductData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -13,7 +13,7 @@ class ProductCreatedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public array $data) {}
+    public function __construct(public ProductData $data) {}
 
     public function envelope(): Envelope
     {
@@ -22,11 +22,9 @@ class ProductCreatedMail extends Mailable
 
     public function content(): Content
     {
-        $status = ProductStatus::from(
-            $this->data['status'] ?? 'published'
+        return new Content(
+            htmlString: "Producto: {$this->data->name}. "
+                ."Estado: {$this->data->status->label()}.",
         );
-
-        return new Content(htmlString: "Producto: {$this->data['name']}. "
-            ."Estado: {$status->label()}.");
     }
 }
