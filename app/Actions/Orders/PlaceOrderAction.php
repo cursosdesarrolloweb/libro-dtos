@@ -2,6 +2,7 @@
 
 namespace App\Actions\Orders;
 
+use App\DataTransferObjects\Orders\PlaceOrderData;
 use App\Enums\OrderStatus;
 use App\Exceptions\ProductNotAvailableException;
 use App\Mail\OrderPlacedMail;
@@ -14,32 +15,23 @@ use Illuminate\Support\Facades\Mail;
 
 class PlaceOrderAction
 {
-    /**
-     * @param  list<array{product_id: int, quantity: int}>  $items
-     * @param  array{
-     *     street: string, city: string, zip: string
-     * }  $shippingAddress
-     * @param  array{
-     *     street: string|null, city: string|null, zip: string|null
-     * }|null  $billingAddress
-     */
-    public function __invoke(
-        User $user, array $items, array $shippingAddress,
-        ?array $billingAddress = null,
-    ): Order {
-        $products = $this->availableProducts($items);
+    public function __invoke(User $user, PlaceOrderData $data): Order
+    {
+        $products = $this->availableProducts($data->items);
 
         $order = DB::transaction(function () use (
-            $user, $items, $shippingAddress, $billingAddress, $products,
+            $user, $data, $products,
         ) {
             $order = $user->orders()->make([
                 'total' => 0,
-                'shipping_address' => $shippingAddress,
-                'billing_address' => $billingAddress,
+                'shipping_address' => $data->shippingAddress->toArray(),
+                'billing_address' => $data->billingAddress?->toArray(),
             ]);
             $order->changeStatus(OrderStatus::Pending);
 
-            $subtotal = $this->addItems($order, $items, $products);
+            $subtotal = $this->addItems(
+                $order, $data->items, $products,
+            );
 
             $order->update([
                 'total' => $subtotal + $this->shippingCost($subtotal),

@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Actions\Orders\PlaceOrderAction;
+use App\DataTransferObjects\Orders\AddressData;
+use App\DataTransferObjects\Orders\PlaceOrderData;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Console\Command;
@@ -59,8 +61,10 @@ class ImportOrders extends Command
 
         return $placeOrder(
             User::where('email', $data['email'])->firstOrFail(),
-            [Arr::only($data, ['product_id', 'quantity'])],
-            Arr::only($data, ['street', 'city', 'zip']),
+            new PlaceOrderData(
+                items: [Arr::only($data, ['product_id', 'quantity'])],
+                shippingAddress: AddressData::fromArray($data),
+            ),
         );
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Actions\Orders;
 
+use App\DataTransferObjects\Orders\AddressData;
+use App\DataTransferObjects\Orders\PlaceOrderData;
 use App\Models\Order;
 use App\Models\OrderItem;
 
@@ -18,8 +20,14 @@ class RepeatOrderAction
             'quantity' => $item->quantity,
         ])->all();
 
-        return ($this->placeOrder)(
-            $order->user, $items, $order->shipping_address,
-        );
+        return ($this->placeOrder)($order->user, new PlaceOrderData(
+            items: $items,
+            shippingAddress: AddressData::fromArray(
+                $order->shipping_address,
+            ),
+            billingAddress: $order->billing_address
+                ? AddressData::fromArray($order->billing_address)
+                : null,
+        ));
     }
 }

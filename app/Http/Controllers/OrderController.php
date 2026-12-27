@@ -28,12 +28,7 @@ class OrderController extends Controller
         StoreOrderRequest $request, PlaceOrderAction $placeOrder,
     ): RedirectResponse {
         try {
-            $order = $placeOrder(
-                $request->user(),
-                $request->validated('items'),
-                $request->validated('shipping_address'),
-                $request->validated('billing_address'),
-            );
+            $order = $placeOrder($request->user(), $request->toDto());
         } catch (ProductNotAvailableException $exception) {
             return back()->withErrors([
                 'items' => "{$exception->product->name} ya no está "
