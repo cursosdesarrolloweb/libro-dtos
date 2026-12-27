@@ -6,7 +6,6 @@ use App\Actions\Orders\PlaceOrderAction;
 use App\Actions\Orders\RepeatOrderAction;
 use App\Actions\Orders\ShipOrderAction;
 use App\Exceptions\ProductNotAvailableException;
-use App\Http\Requests\ShipOrderRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
@@ -43,11 +42,9 @@ class OrderController extends Controller
     }
 
     public function ship(
-        ShipOrderRequest $request,
-        Order $order,
-        ShipOrderAction $shipOrder,
+        Order $order, ShipOrderAction $shipOrder,
     ): RedirectResponse {
-        $shipOrder($order, $request->validated('tracking_number'));
+        $shipOrder($order);
 
         return back()->with('status', 'Hemos enviado el pedido.');
     }

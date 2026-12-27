@@ -30,7 +30,6 @@
     @if ($order->canBeShipped())
         <form method="post" action="{{ route('orders.ship', $order) }}">
             @csrf
-            <input name="tracking_number" placeholder="Número de seguimiento" required>
             <button>Enviar pedido</button>
         </form>
     @endif
