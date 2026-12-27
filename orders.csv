@@ -1,0 +1,5 @@
+email,product_id,quantity,street,city,zip
+cliente2@example.com,1,2,"Calle Mayor, 4",Sevilla,41001
+cliente3@example.com,2,dos,"Avenida del Puerto, 8",Valencia,46021
+cliente2@example.com,4,1,"Calle Mayor, 4",Sevilla,41001
+cliente3@example.com,3,2,"Avenida del Puerto, 8",Valencia,46021
