@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\DataTransferObjects\Users\ProfileData;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,5 +17,13 @@ class UpdateProfileRequest extends FormRequest
                 Rule::unique('users')->ignore($this->user()),
             ],
         ];
+    }
+
+    public function toDto(): ProfileData
+    {
+        return new ProfileData(
+            name: $this->validated('name'),
+            email: $this->validated('email'),
+        );
     }
 }

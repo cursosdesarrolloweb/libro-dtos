@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Users\UpdateProfileAction;
 use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,8 +17,9 @@ class ProfileController extends Controller
 
     public function update(
         UpdateProfileRequest $request,
+        UpdateProfileAction $updateProfile,
     ): RedirectResponse {
-        $request->user()->update($request->validated());
+        $updateProfile($request->user(), $request->toDto());
 
         return back()->with('status', 'Hemos guardado tus datos.');
     }
