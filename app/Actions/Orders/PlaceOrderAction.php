@@ -2,6 +2,7 @@
 
 namespace App\Actions\Orders;
 
+use App\DataTransferObjects\Orders\OrderLineData;
 use App\DataTransferObjects\Orders\PlaceOrderData;
 use App\Enums\OrderStatus;
 use App\Exceptions\ProductNotAvailableException;
@@ -47,10 +48,11 @@ class PlaceOrderAction
         return $order;
     }
 
+    /** @param  list<OrderLineData>  $items */
     private function availableProducts(array $items): Collection
     {
         $products = Product::findOrFail(
-            array_column($items, 'product_id')
+            array_column($items, 'productId')
         );
         $unavailable = $products->firstWhere('is_available', false);
 
@@ -61,22 +63,23 @@ class PlaceOrderAction
         return $products;
     }
 
+    /** @param  list<OrderLineData>  $items */
     private function addItems(
         Order $order, array $items, Collection $products,
     ): int {
         $subtotal = 0;
 
-        foreach ($items as $item) {
-            $product = $products->find($item['product_id']);
+        foreach ($items as $line) {
+            $product = $products->find($line->productId);
 
             $order->items()->create([
                 'product_id' => $product->id,
                 'product_name' => $product->name,
-                'quantity' => $item['quantity'],
+                'quantity' => $line->quantity,
                 'unit_price' => $product->price,
             ]);
 
-            $subtotal += $product->price * $item['quantity'];
+            $subtotal += $product->price * $line->quantity;
         }
 
         return $subtotal;

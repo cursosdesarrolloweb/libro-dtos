@@ -4,11 +4,11 @@ namespace App\Console\Commands;
 
 use App\Actions\Orders\PlaceOrderAction;
 use App\DataTransferObjects\Orders\AddressData;
+use App\DataTransferObjects\Orders\OrderLineData;
 use App\DataTransferObjects\Orders\PlaceOrderData;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Throwable;
@@ -62,7 +62,10 @@ class ImportOrders extends Command
         return $placeOrder(
             User::where('email', $data['email'])->firstOrFail(),
             new PlaceOrderData(
-                items: [Arr::only($data, ['product_id', 'quantity'])],
+                items: [new OrderLineData(
+                    productId: (int) $data['product_id'],
+                    quantity: (int) $data['quantity'],
+                )],
                 shippingAddress: AddressData::fromArray($data),
             ),
         );

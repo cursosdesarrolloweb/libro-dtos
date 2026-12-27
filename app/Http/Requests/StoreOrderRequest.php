@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\DataTransferObjects\Orders\AddressData;
+use App\DataTransferObjects\Orders\OrderLineData;
 use App\DataTransferObjects\Orders\PlaceOrderData;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -39,7 +40,13 @@ class StoreOrderRequest extends FormRequest
         $data = $this->safe();
 
         return new PlaceOrderData(
-            items: $data->input('items'),
+            items: array_values(array_map(
+                fn (array $item) => new OrderLineData(
+                    productId: (int) $item['product_id'],
+                    quantity: (int) $item['quantity'],
+                ),
+                $data->input('items'),
+            )),
             shippingAddress: AddressData::fromArray(
                 $data->input('shipping_address'),
             ),
