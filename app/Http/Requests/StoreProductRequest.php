@@ -29,7 +29,7 @@ class StoreProductRequest extends FormRequest
 
         return new ProductData(
             name: $data->input('name'),
-            price: (int) ($data->input('price') * 100),
+            price: (int) round($data->float('price') * 100),
             description: $data->input('description'),
             status: ProductStatus::from($data->input('status')),
             availableFrom: $data->date('available_from')

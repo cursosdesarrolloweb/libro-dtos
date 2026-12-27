@@ -22,7 +22,7 @@ class ImportProducts extends Command
         foreach ($products as $product) {
             $createProduct(new ProductData(
                 name: Str::ucfirst(Str::lower($product['title'])),
-                price: (int) ($product['retail_price'] * 100),
+                price: (int) round($product['retail_price'] * 100),
                 description: $product['details'],
             ));
         }
