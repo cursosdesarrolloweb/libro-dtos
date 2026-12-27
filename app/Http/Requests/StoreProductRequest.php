@@ -18,7 +18,7 @@ class StoreProductRequest extends FormRequest
             ],
             'description' => ['nullable', 'string', 'max:5000'],
             'status' => ['required', 'string'],
-            'available_from' => ['nullable', 'date'],
+            'available_from' => ['nullable', 'date_format:Y-m-d\TH:i'],
             'is_available' => ['boolean'],
         ];
     }
@@ -32,8 +32,9 @@ class StoreProductRequest extends FormRequest
             price: (int) round($data->float('price') * 100),
             description: $data->input('description'),
             status: ProductStatus::from($data->input('status')),
-            availableFrom: $data->date('available_from')
-                ?->toImmutable(),
+            availableFrom: $data->date(
+                'available_from', 'Y-m-d\TH:i', 'Europe/Madrid',
+            )?->setTimezone(config('app.timezone'))->toImmutable(),
             isAvailable: $data->boolean('is_available'),
         );
     }
