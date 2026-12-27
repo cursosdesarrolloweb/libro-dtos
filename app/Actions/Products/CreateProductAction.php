@@ -11,14 +11,7 @@ class CreateProductAction
 {
     public function __invoke(ProductData $data): Product
     {
-        $product = Product::create([
-            'name' => $data->name,
-            'price' => $data->price,
-            'description' => $data->description,
-            'status' => $data->status,
-            'available_from' => $data->availableFrom,
-            'is_available' => $data->isAvailable,
-        ]);
+        $product = Product::create($data->toArray());
 
         Mail::to('catalogo@example.com')
             ->queue(new ProductCreatedMail($data));
