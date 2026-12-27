@@ -2,6 +2,7 @@
 
 namespace App\Models\Base;
 
+use App\Casts\AddressCast;
 use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,8 +20,8 @@ abstract class Order extends Model
     {
         return [
             'status' => OrderStatus::class,
-            'shipping_address' => 'array',
-            'billing_address' => 'array',
+            'shipping_address' => AddressCast::class,
+            'billing_address' => AddressCast::class,
             'shipped_at' => 'datetime',
             'status_changed_at' => 'datetime',
         ];

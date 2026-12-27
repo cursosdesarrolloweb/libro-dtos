@@ -25,8 +25,8 @@ class PlaceOrderAction
         ) {
             $order = $user->orders()->make([
                 'total' => 0,
-                'shipping_address' => $data->shippingAddress->toArray(),
-                'billing_address' => $data->billingAddress?->toArray(),
+                'shipping_address' => $data->shippingAddress,
+                'billing_address' => $data->billingAddress,
             ]);
             $order->changeStatus(OrderStatus::Pending);
 

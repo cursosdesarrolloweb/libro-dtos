@@ -14,9 +14,9 @@
         @endforeach
     </table>
     <p>Total: {{ Money::format($order->total) }}</p>
-    <p>Dirección de envío: {{ implode(', ', $order->shipping_address) }}</p>
+    <p>Dirección de envío: {{ $order->shipping_address->toLine() }}</p>
     @if ($order->billing_address)
-        <p>Dirección de facturación: {{ implode(', ', $order->billing_address) }}</p>
+        <p>Dirección de facturación: {{ $order->billing_address->toLine() }}</p>
     @endif
     @if ($order->tracking_number)
         <p>Seguimiento: {{ $order->tracking_number }}</p>

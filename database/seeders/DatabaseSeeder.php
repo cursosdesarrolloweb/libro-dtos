@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\DataTransferObjects\Orders\AddressData;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -43,8 +44,12 @@ class DatabaseSeeder extends Seeder
         $order = User::findOrFail($userId)->orders()->forceCreate([
             'status' => $status,
             'total' => $total,
-            'shipping_address' => ['street' => 'Calle Mayor, 1', 'city' => 'Cádiz', 'zip' => '11001'],
-            'billing_address' => $productId === 3 ? ['street' => 'Avenida del Puerto, 8', 'city' => 'Cádiz', 'zip' => '11006'] : null,
+            'shipping_address' => new AddressData(
+                street: 'Calle Mayor, 1', city: 'Cádiz', zip: '11001',
+            ),
+            'billing_address' => $productId === 3 ? new AddressData(
+                street: 'Avenida del Puerto, 8', city: 'Cádiz', zip: '11006',
+            ) : null,
             'tracking_number' => $trackingNumber,
             'status_changed_at' => $date,
             'shipped_at' => $trackingNumber ? $date : null,

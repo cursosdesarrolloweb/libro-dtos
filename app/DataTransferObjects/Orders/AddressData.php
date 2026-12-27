@@ -29,4 +29,9 @@ final readonly class AddressData
             'zip' => $this->zip,
         ];
     }
+
+    public function toLine(): string
+    {
+        return "{$this->street}, {$this->zip} {$this->city}";
+    }
 }
