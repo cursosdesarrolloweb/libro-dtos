@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\DataTransferObjects\Products\ProductData;
 use App\Enums\ProductStatus;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -17,7 +18,7 @@ class StoreProductRequest extends FormRequest
                 'between:0.01,100000',
             ],
             'description' => ['nullable', 'string', 'max:5000'],
-            'status' => ['required', 'string'],
+            'status' => ['required', Rule::enum(ProductStatus::class)],
             'available_from' => ['nullable', 'date_format:Y-m-d\TH:i'],
             'is_available' => ['boolean'],
         ];
