@@ -22,7 +22,7 @@ class ImportProducts extends Command
             $createProduct([
                 'name' => Str::ucfirst(Str::lower($product['title'])),
                 'description' => $product['details'],
-                'prize' => $product['retail_price'],
+                'price' => $product['retail_price'],
             ]);
         }
 
