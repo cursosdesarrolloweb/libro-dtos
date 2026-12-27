@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\DataTransferObjects\Products\ProductData;
+use App\Enums\ProductStatus;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreProductRequest extends FormRequest
@@ -19,5 +21,20 @@ class StoreProductRequest extends FormRequest
             'available_from' => ['nullable', 'date'],
             'is_available' => ['boolean'],
         ];
+    }
+
+    public function toDto(): ProductData
+    {
+        $data = $this->safe();
+
+        return new ProductData(
+            name: $data->input('name'),
+            price: (int) ($data->input('price') * 100),
+            description: $data->input('description'),
+            status: ProductStatus::from($data->input('status')),
+            availableFrom: $data->date('available_from')
+                ?->toImmutable(),
+            isAvailable: $data->boolean('is_available'),
+        );
     }
 }

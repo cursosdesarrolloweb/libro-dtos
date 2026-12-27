@@ -4,12 +4,9 @@ namespace App\Http\Controllers\Panel;
 
 use App\Actions\Products\CreateProductAction;
 use App\Actions\Products\UpdateProductAction;
-use App\DataTransferObjects\Products\ProductData;
-use App\Enums\ProductStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Models\Product;
-use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -36,16 +33,7 @@ class ProductController extends Controller
         StoreProductRequest $request,
         CreateProductAction $createProduct,
     ): RedirectResponse {
-        $data = $request->validated();
-
-        $createProduct(new ProductData(
-            name: $data['name'],
-            price: (int) ($data['price'] * 100),
-            description: $data['description'],
-            status: ProductStatus::from($data['status']),
-            availableFrom: CarbonImmutable::make($data['available_from']),
-            isAvailable: (bool) ($data['is_available'] ?? false),
-        ));
+        $createProduct($request->toDto());
 
         return redirect()->route('panel.products.index')
             ->with('status', 'Hemos creado el producto.');
