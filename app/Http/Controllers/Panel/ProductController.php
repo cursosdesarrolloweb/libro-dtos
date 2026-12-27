@@ -44,7 +44,7 @@ class ProductController extends Controller
         Product $product,
         UpdateProductAction $updateProduct,
     ): RedirectResponse {
-        $updateProduct($product, $request->validated());
+        $updateProduct($product, $request->toDto());
 
         return redirect()->route('panel.products.index')
             ->with('status', 'Hemos guardado los cambios.');
